@@ -1,14 +1,14 @@
 /* === 深度学习数学课程 — 全局样式（深灰底白字，2026-11-26） === */
 
 :root {
-  --bg: #2b2b2b;
+  --bg: #1e1e1e;
   --text: #e6e6e6;
   --text-light: #9e9e9e;
   --accent: #6fb3ff;
-  --accent-light: #2f3b47;
-  --border: #444444;
-  --code-bg: #333333;
-  --box-bg: #303030;
+  --accent-light: #26313b;
+  --border: #3a3a3a;
+  --code-bg: #2a2a2a;
+  --box-bg: #262626;
   --red: #ff7b6b;
   --orange: #ffb454;
   --blue: #6fb3ff;
@@ -191,19 +191,19 @@ th {
   font-size: 0.95em;
 }
 .callout-info {
-  background: #253544;
+  background: #22303c;
   border-left: 3px solid var(--accent);
 }
 .callout-warn {
-  background: #3a3020;
+  background: #33291a;
   border-left: 3px solid var(--orange);
 }
 .callout-tip {
-  background: #24382b;
+  background: #1f3024;
   border-left: 3px solid var(--green);
 }
 .callout-idea {
-  background: #332941;
+  background: #2c2338;
   border-left: 3px solid #c08bf0;
 }
 
@@ -217,7 +217,24 @@ th {
 }
 .exercise h3 { margin-top: 0; color: var(--accent); }
 
-/* === 图片（深色模式下反相） === */
+/* === 图片（深色模式下反相） ===
+   用 .container img 而不是 figure img：00-01 的第一张图直接放在
+   <div style="text-align:center"> 里、没有 <figure> 包裹，用 figure img
+   选择器会漏掉它（qgg 发现的第一张没变色）。
+   19 张 PNG 全部是白底 255,255,255，反相后变黑底白线；
+   mix-blend-mode: screen 让黑底融进深灰页面，不会出现黑卡片。 */
+.container img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+/* 例外：4 个 SVG 本身按深底 #1a1a2e 设计（亮色线条），
+   反相会变成浅底暗线，在深色页面上更刺眼。 */
+.container img[src$=".svg"] {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
 figure {
   margin: 1.5em 0;
   text-align: center;
@@ -226,20 +243,6 @@ figure img {
   max-width: 100%;
   border-radius: 6px;
   border: 1px solid var(--border);
-  /* 白底黑线的图在深色页面上刺眼：反相 + 色相回转，
-     黑白图变成透明白线（SVG 透明底）或黑底白线（PNG 白底），
-     彩色图的颜色相对关系保持不变。
-     mix-blend-mode: screen 让反相后的纯黑底融进深灰页面，
-     否则 PNG 会显示成一块突兀的黑卡片。 */
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
-}
-
-/* 例外：SVG 图本身就是按深底（#1a1a2e）设计的，反相会把它变成浅底暗线，
-   在深色页面上反而刺眼。所以 SVG 一律不反相、不混合。 */
-figure img[src$=".svg"] {
-  filter: none;
-  mix-blend-mode: normal;
 }
 figcaption {
   font-size: 0.9em;
@@ -257,7 +260,7 @@ figcaption {
 .lesson-card {
   display: block;
   padding: 1em;
-  background: #333333;
+  background: #2a2a2a;
   border: 1px solid var(--border);
   border-radius: 8px;
   text-decoration: none;
@@ -278,7 +281,7 @@ figcaption {
   margin-top: 0.2em;
 }
 .lesson-card.done { border-left: 3px solid var(--green); }
-.lesson-card.current { border-left: 3px solid var(--accent); background: #2f3d4d; }
+.lesson-card.current { border-left: 3px solid var(--accent); background: #26313b; }
 .lesson-card.pending { border-left: 3px solid var(--border); opacity: 0.5; }
 .lesson-card.future { border-left: 3px solid var(--border); opacity: 0.6; }
 .lesson-card .badge {
