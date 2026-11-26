@@ -1,18 +1,18 @@
-/* === 深度学习数学课程 — 全局样式 === */
+/* === 深度学习数学课程 — 全局样式（深灰底白字，2026-11-26） === */
 
 :root {
-  --bg: #fdfbf7;
-  --text: #2c2c2c;
-  --text-light: #6b6b6b;
-  --accent: #1a6fb5;
-  --accent-light: #e8f2fa;
-  --border: #e0dcd3;
-  --code-bg: #f4f1ea;
-  --box-bg: #faf8f2;
-  --red: #c0392b;
-  --orange: #c0720a;
-  --blue: #1a6fb5;
-  --green: #2d7d46;
+  --bg: #2b2b2b;
+  --text: #e6e6e6;
+  --text-light: #9e9e9e;
+  --accent: #6fb3ff;
+  --accent-light: #2f3b47;
+  --border: #444444;
+  --code-bg: #333333;
+  --box-bg: #303030;
+  --red: #ff7b6b;
+  --orange: #ffb454;
+  --blue: #6fb3ff;
+  --green: #7bd88f;
   --max-width: 720px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
   --font-mono: "SF Mono", "Fira Code", "Cascadia Code", monospace;
@@ -62,12 +62,14 @@ h1 {
   font-size: 1.8em;
   margin: 1.2em 0 0.3em;
   letter-spacing: -0.02em;
+  color: #f5f5f5;
 }
 h2 {
   font-size: 1.35em;
   margin: 2em 0 0.6em;
   padding-top: 0.4em;
   border-top: 1px solid var(--border);
+  color: #f0f0f0;
 }
 h3 {
   font-size: 1.1em;
@@ -83,7 +85,7 @@ a { color: var(--accent); }
 a:hover { text-decoration: underline; }
 
 /* === 粗体强调 === */
-strong { color: #1a1a1a; }
+strong { color: #ffffff; }
 
 /* === 引用块 === */
 blockquote {
@@ -92,7 +94,7 @@ blockquote {
   border-left: 3px solid var(--accent);
   background: var(--accent-light);
   border-radius: 0 6px 6px 0;
-  color: #3a3a3a;
+  color: #d6d6d6;
 }
 
 /* === 代码块 === */
@@ -124,9 +126,9 @@ blockquote {
   border-color: var(--accent);
 }
 .copy-btn.copied {
-  background: #e8f5e9;
-  color: #2d7d46;
-  border-color: #2d7d46;
+  background: #24382b;
+  color: var(--green);
+  border-color: #3d5a45;
 }
 pre {
   background: var(--code-bg);
@@ -138,6 +140,7 @@ pre {
   font-size: 14px;
   line-height: 1.55;
   margin: 1.2em 0;
+  color: #e6e6e6;
 }
 code {
   font-family: var(--font-mono);
@@ -145,20 +148,22 @@ code {
   background: var(--code-bg);
   padding: 0.12em 0.35em;
   border-radius: 3px;
+  color: #f0c674;
 }
 pre code {
   background: none;
   padding: 0;
   border-radius: 0;
+  color: inherit;
 }
 
-/* Python 语法高亮 (简单版) */
-.hl-keyword { color: #9b2d6e; font-weight: 600; }
-.hl-string  { color: #2d7d46; }
-.hl-comment { color: #949494; font-style: italic; }
-.hl-number  { color: #c0720a; }
-.hl-builtin { color: #1a6fb5; }
-.hl-func    { color: #6b3fa0; }
+/* Python 语法高亮（深底配色） */
+.hl-keyword { color: #ff7bb0; font-weight: 600; }
+.hl-string  { color: #a5d6a7; }
+.hl-comment { color: #8b949e; font-style: italic; }
+.hl-number  { color: #ffb454; }
+.hl-builtin { color: #79c0ff; }
+.hl-func    { color: #d2a8ff; }
 
 /* === 表格 === */
 table {
@@ -175,9 +180,10 @@ th, td {
 th {
   background: var(--code-bg);
   font-weight: 600;
+  color: #f0f0f0;
 }
 
-/* === 提示框 === */
+/* === 提示框（深色版） === */
 .callout {
   margin: 1.2em 0;
   padding: 0.8em 1em;
@@ -185,20 +191,20 @@ th {
   font-size: 0.95em;
 }
 .callout-info {
-  background: #e8f2fa;
+  background: #253544;
   border-left: 3px solid var(--accent);
 }
 .callout-warn {
-  background: #fef3e2;
+  background: #3a3020;
   border-left: 3px solid var(--orange);
 }
 .callout-tip {
-  background: #eaf7ee;
+  background: #24382b;
   border-left: 3px solid var(--green);
 }
 .callout-idea {
-  background: #f0e6f6;
-  border-left: 3px solid #8e44ad;
+  background: #332941;
+  border-left: 3px solid #c08bf0;
 }
 
 /* === 练习区 === */
@@ -211,7 +217,7 @@ th {
 }
 .exercise h3 { margin-top: 0; color: var(--accent); }
 
-/* === 图片 === */
+/* === 图片（深色模式下反相） === */
 figure {
   margin: 1.5em 0;
   text-align: center;
@@ -220,6 +226,20 @@ figure img {
   max-width: 100%;
   border-radius: 6px;
   border: 1px solid var(--border);
+  /* 白底黑线的图在深色页面上刺眼：反相 + 色相回转，
+     黑白图变成透明白线（SVG 透明底）或黑底白线（PNG 白底），
+     彩色图的颜色相对关系保持不变。
+     mix-blend-mode: screen 让反相后的纯黑底融进深灰页面，
+     否则 PNG 会显示成一块突兀的黑卡片。 */
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+/* 例外：SVG 图本身就是按深底（#1a1a2e）设计的，反相会把它变成浅底暗线，
+   在深色页面上反而刺眼。所以 SVG 一律不反相、不混合。 */
+figure img[src$=".svg"] {
+  filter: none;
+  mix-blend-mode: normal;
 }
 figcaption {
   font-size: 0.9em;
@@ -237,7 +257,7 @@ figcaption {
 .lesson-card {
   display: block;
   padding: 1em;
-  background: white;
+  background: #333333;
   border: 1px solid var(--border);
   border-radius: 8px;
   text-decoration: none;
@@ -246,7 +266,7 @@ figcaption {
 }
 .lesson-card:hover {
   border-color: var(--accent);
-  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.35);
   text-decoration: none;
 }
 .lesson-card .num {
@@ -258,7 +278,7 @@ figcaption {
   margin-top: 0.2em;
 }
 .lesson-card.done { border-left: 3px solid var(--green); }
-.lesson-card.current { border-left: 3px solid var(--accent); background: #f0f7ff; }
+.lesson-card.current { border-left: 3px solid var(--accent); background: #2f3d4d; }
 .lesson-card.pending { border-left: 3px solid var(--border); opacity: 0.5; }
 .lesson-card.future { border-left: 3px solid var(--border); opacity: 0.6; }
 .lesson-card .badge {
@@ -270,9 +290,9 @@ figcaption {
   vertical-align: middle;
 }
 .lesson-card .badge.new {
-  background: #e8f5e9;
-  color: #2d7d46;
-  border: 1px solid #c8e6c9;
+  background: #24382b;
+  color: var(--green);
+  border: 1px solid #3d5a45;
 }
 
 /* === 响应式 === */
